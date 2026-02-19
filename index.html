@@ -662,6 +662,119 @@
       </div>
     </div>
 
+    <!-- Technology Audit -->
+    <div class="mt-section">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">A</span>
+          Technology Audit
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+          <p class="mt-text">Assessment of current approach and recommended alternatives for scientific visualization with source provenance.</p>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Current Stack Assessment</div>
+            <div class="mt-grid">
+              <div class="mt-card">
+                <div class="mt-card-title">Three.js + GLSL</div>
+                <div class="mt-card-text"><strong>Verdict: Keep.</strong> Best choice for web-based interactive 3D. Lightweight, accessible, well-documented.</div>
+              </div>
+              <div class="mt-card">
+                <div class="mt-card-title">LLM Extraction</div>
+                <div class="mt-card-text"><strong>Verdict: Supplement.</strong> Add deterministic baseline extraction. Use LLM as enhancement layer, not primary.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Tools Evaluated</div>
+            <ul class="mt-list">
+              <li>
+                <span class="mt-list-icon">-</span>
+                <div><strong>ComfyUI / Stable Diffusion:</strong> Not suitable for scientific viz. No accuracy guarantees. Use only for concept art exploration.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">-</span>
+                <div><strong>NVIDIA Omniverse:</strong> Overkill for web app. Real-time physics accurate but requires GPU, not web-native.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">-</span>
+                <div><strong>Unity/Unreal:</strong> Wrong tool. Game engines don't model membrane biophysics. Not web-native.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">+</span>
+                <div><strong>WASM Physics (Cannon.js):</strong> Consider for v2. Lightweight, Three.js compatible, can approximate membrane dynamics.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">+</span>
+                <div><strong>Custom Helfrich Solver:</strong> Ideal for accuracy. Implement membrane energy minimization in WebGL compute shaders.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">+</span>
+                <div><strong>VTK.js:</strong> Consider for EM data. Volume rendering for FIB-SEM datasets like Figure 4F.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Key Recommendations</div>
+            <ul class="mt-list">
+              <li>
+                <span class="mt-list-icon">1</span>
+                <div><strong>Source Provenance First:</strong> Every 3D element must link to exact paper sentence. Click mesh → see quote.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">2</span>
+                <div><strong>Quantitative Accuracy:</strong> Use exact values from paper. Pearl width 320-480nm, spacing 0.8-1.3µm, transition 2 seconds.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">3</span>
+                <div><strong>Terminology Correction:</strong> Current shaders are "physics-inspired animation" not "simulation." Add disclaimer.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">4</span>
+                <div><strong>Confidence Levels:</strong> Color-code visuals: Green=CITED (from paper), Yellow=INFERRED, Red=ESTIMATED.</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">5</span>
+                <div><strong>Deterministic Extraction:</strong> Regex-based baseline. LLM as enhancement only. Version-lock outputs.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Accuracy Audit (Sturm et al. Paper)</div>
+            <ul class="mt-list">
+              <li>
+                <span class="mt-list-icon">?</span>
+                <div><strong>Core Mechanism:</strong> Does viz show Rayleigh-Plateau instability (tension vs elasticity balance)?</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">?</span>
+                <div><strong>Three Pathways:</strong> Are osmotic pressure, mechanical tension, and reduced elasticity all shown?</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">?</span>
+                <div><strong>Two Classes:</strong> Class I (calcium, shrinking) and Class II (stretching, no calcium) distinct?</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">?</span>
+                <div><strong>Ruled-Out Mechanisms:</strong> Does viz avoid misattributing to DRP1, ER alone, or ROS?</div>
+              </li>
+              <li>
+                <span class="mt-list-icon">?</span>
+                <div><strong>Double Membrane:</strong> Are both inner and outer membranes shown transitioning?</div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <div class="mt-footer">
       <p>Based on Sturm et al., <em>Mol Biol Cell</em> 2025 &bull; <a href="https://portfolio-mito-deploy.vercel.app" target="_blank">Live Visualization</a></p>
